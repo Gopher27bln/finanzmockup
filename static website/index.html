@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finanzfluss – Die Vorteile von ETFs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f6f8ff;
+        color: #142445;
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: linear-gradient(97deg, #2f52da 0%, #3f63f4 100%);
+        color: #fff;
+        box-shadow: 0 10px 28px rgba(26, 45, 112, 0.25);
+      }
+
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+
+      .logo svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      nav a {
+        color: rgba(255, 255, 255, 0.88);
+        transition: color 0.2s ease;
+        padding: 6px 0;
+      }
+
+      nav a:hover {
+        color: #fff;
+      }
+
+      .nav-icon {
+        width: 18px;
+        height: 18px;
+        color: rgba(255, 255, 255, 0.65);
+        transition: color 0.2s ease;
+      }
+
+      nav a:hover .nav-icon {
+        color: #fff;
+      }
+
+      .login {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.82);
+        transition: color 0.2s ease;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        border-radius: 999px;
+      }
+
+      .login svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .login:hover {
+        color: #fff;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 56px 24px 96px;
+      }
+
+      .layout {
+        display: flex;
+        gap: 72px;
+      }
+
+      aside {
+        width: 250px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 120px;
+        align-self: flex-start;
+        background: #fff;
+        padding: 24px 20px 28px;
+        border-radius: 20px;
+        border: 1px solid #e4e8f7;
+        box-shadow: 0 12px 32px rgba(39, 64, 156, 0.08);
+      }
+
+      .sidebar-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .sidebar-label {
+        margin: 8px 0 24px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: rgba(103, 113, 146, 0.7);
+      }
+
+      details.chapter {
+        border: none;
+        background: transparent;
+        margin-bottom: 6px;
+      }
+
+      details.chapter summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 4px;
+        border-radius: 12px;
+        transition: background 0.2s ease;
+      }
+
+      details.chapter summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.chapter summary:hover {
+        background: #f4f6ff;
+      }
+
+      .chapter-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .chapter-number {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(47, 82, 218, 0.15);
+        color: #2f52da;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .chapter-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #2f52da;
+      }
+
+      .chevron {
+        width: 18px;
+        height: 18px;
+        color: rgba(90, 102, 156, 0.8);
+        transition: transform 0.2s ease;
+      }
+
+      details.chapter[open] .chevron {
+        transform: rotate(90deg);
+      }
+
+      .chapter-links {
+        border-left: 2px solid #e8edff;
+        margin-left: 14px;
+        padding-left: 18px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .chapter-link {
+        font-size: 13px;
+        color: #687190;
+        padding: 6px 12px;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+      }
+
+      .chapter-link:hover {
+        color: #2f52da;
+        background: #f2f5ff;
+      }
+
+      .chapter-link.active {
+        color: #1d3fb5;
+        font-weight: 600;
+        background: linear-gradient(90deg, rgba(47, 82, 218, 0.12), rgba(47, 82, 218, 0));
+        border-left: 3px solid #2f52da;
+        margin-left: -21px;
+        padding-left: 18px;
+      }
+
+      article {
+        flex: 1;
+        max-width: 720px;
+      }
+
+      .breadcrumbs {
+        display: flex;
+        gap: 12px;
+        font-size: 13px;
+        color: #8a92ac;
+        margin-bottom: 30px;
+      }
+
+      .breadcrumbs span:last-child {
+        color: #3b5bdb;
+        text-decoration: underline;
+      }
+
+      .hero {
+        height: 220px;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 32px;
+        background: linear-gradient(135deg, #e7edff, #cfdcff);
+        display: flex;
+        align-items: flex-end;
+        padding: 0 0 12px 24px;
+        box-shadow: 0 18px 36px rgba(37, 71, 182, 0.18);
+        scroll-margin-top: 140px;
+      }
+
+      .hero svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      h1 {
+        font-size: 36px;
+        line-height: 1.12;
+        margin: 0 0 20px;
+        color: #102153;
+      }
+
+      .author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .audio-player {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #f1f2f7;
+        padding: 6px 14px 6px 8px;
+        border-radius: 999px;
+        box-shadow: inset 0 0 0 1px rgba(82, 94, 124, 0.12), 0 4px 10px rgba(31, 54, 117, 0.08);
+        margin-bottom: 24px;
+      }
+
+      .audio-button {
+        border: none;
+        background: #ffffff;
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 0 0 1px rgba(82, 94, 124, 0.16);
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .audio-button:hover {
+        transform: translateY(-1px);
+        box-shadow: inset 0 0 0 1px rgba(47, 82, 218, 0.45), 0 6px 14px rgba(47, 82, 218, 0.18);
+      }
+
+      .audio-button svg {
+        width: 14px;
+        height: 14px;
+        fill: #2f52da;
+        display: none;
+      }
+
+      .audio-duration,
+      .audio-remaining {
+        font-size: 13px;
+        font-weight: 600;
+        color: #47506c;
+      }
+
+      .audio-element {
+        display: none;
+      }
+
+      .audio-button[data-state="play"] .icon-play,
+      .audio-button[data-state="pause"] .icon-pause {
+        display: block;
+      }
+
+      .audio-info {
+        border: none;
+        background: transparent;
+        color: #2f52da;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 0 4px 8px;
+        border-left: 1px solid rgba(71, 80, 108, 0.2);
+        margin-left: 6px;
+        transition: color 0.2s ease;
+      }
+
+      .audio-info:hover,
+      .audio-info:focus {
+        color: #1d3fb5;
+        outline: none;
+      }
+
+      .audio-popup {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 12px;
+        width: min(320px, calc(100vw - 32px));
+        background: #ffffff;
+        color: #1a2236;
+        border-radius: 12px;
+        box-shadow: 0 14px 32px rgba(22, 36, 89, 0.18);
+        padding: 18px 20px;
+        font-size: 13px;
+        line-height: 1.5;
+        border: 1px solid rgba(59, 91, 219, 0.16);
+        z-index: 10;
+        display: none;
+      }
+
+      .audio-popup::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 32px;
+        width: 16px;
+        height: 16px;
+        background: #ffffff;
+        border-left: 1px solid rgba(59, 91, 219, 0.16);
+        border-top: 1px solid rgba(59, 91, 219, 0.16);
+        transform: rotate(45deg);
+      }
+
+      .audio-player-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .audio-popup[aria-hidden="false"] {
+        display: block;
+      }
+
+      .author-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #3b5bdb;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .author-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .author-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .author-date {
+        font-size: 12px;
+        color: #8b90a4;
+      }
+
+      .intro {
+        font-size: 15px;
+        color: #5a627c;
+        margin-bottom: 32px;
+      }
+
+      .key-points {
+        background: #fdf1df;
+        border: 1px solid #f6d9b2;
+        border-radius: 18px;
+        padding: 26px 28px;
+        margin-bottom: 44px;
+        box-shadow: 0 12px 28px rgba(244, 181, 112, 0.12);
+      }
+
+      .key-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 18px;
+        color: #c47a17;
+      }
+
+      .key-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        color: #5a627c;
+        font-size: 14px;
+      }
+
+      .key-list li {
+        display: flex;
+        gap: 12px;
+      }
+
+      .key-bullet {
+        color: #d28e1f;
+        font-weight: 700;
+      }
+
+      section {
+        margin-bottom: 44px;
+        scroll-margin-top: 140px;
+      }
+
+      section h2 {
+        font-size: 26px;
+        margin-bottom: 16px;
+        color: #13235a;
+      }
+
+      section p,
+      section ul {
+        font-size: 15px;
+        color: #5d6481;
+      }
+
+      section a {
+        color: #3b5bdb;
+        text-decoration: underline;
+      }
+
+      .info-box {
+        background: #f2f4ff;
+        border: 1px solid #dbe2ff;
+        border-radius: 16px;
+        padding: 22px;
+        margin-top: 18px;
+        color: #4e5680;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin-top: 18px;
+        border: 1px solid #dde3f6;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(30, 52, 136, 0.08);
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 14px 16px;
+        text-align: left;
+      }
+
+      .comparison-table thead {
+        background: #f1f4ff;
+        color: #15213f;
+        font-weight: 600;
+      }
+
+      .comparison-table tbody tr:nth-child(odd) {
+        background: #fafbff;
+      }
+
+      details.faq {
+        border: 1px solid #dfe3f5;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(28, 49, 132, 0.08);
+      }
+
+      details.faq summary {
+        padding: 20px 22px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: #13235a;
+      }
+
+      details.faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq div {
+        padding: 0 22px 20px;
+        color: #586080;
+        font-size: 14px;
+      }
+
+      details.faq .faq-icon {
+        width: 18px;
+        height: 18px;
+        color: #7c84a5;
+        transition: transform 0.2s ease;
+      }
+
+      details.faq[open] .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      .next-article {
+        border-top: 1px solid #e1e5f4;
+        padding-top: 24px;
+        margin-top: 40px;
+      }
+
+      .next-article a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2f52da;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      footer {
+        background: #1b2d63;
+        color: #fff;
+        padding: 56px 24px 48px;
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 44px;
+      }
+
+      .footer-social a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease;
+        color: #fff;
+      }
+
+      .footer-social a:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+        margin-bottom: 40px;
+        font-size: 14px;
+      }
+
+      .footer-grid h4 {
+        margin: 0 0 16px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .footer-grid a {
+        display: block;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
+        transition: color 0.2s ease;
+      }
+
+      .footer-grid a:hover {
+        color: #fff;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      @media (max-width: 1024px) {
+        .layout {
+          flex-direction: column;
+        }
+
+        aside {
+          position: static;
+          width: auto;
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          position: static;
+        }
+
+        .header-inner {
+          flex-direction: column;
+          height: auto;
+          padding: 16px 24px;
+          gap: 16px;
+        }
+
+        nav,
+        .login {
+          display: none;
+        }
+
+        main {
+          padding: 32px 16px 60px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="logo" href="#">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="6" fill="#3b82f6" />
+            <path
+              d="M8 22V12l4 4 4-6 4 3 4-5v14H8z"
+              fill="white"
+              fill-opacity="0.9"
+            />
+          </svg>
+          finanzfluss
+        </a>
+        <nav>
+          <a href="#">Ratgeber</a>
+          <a href="#">Rechner</a>
+          <a href="#">Vergleiche</a>
+          <a href="#">ETF Suche</a>
+          <a href="#">Copilot</a>
+          <a href="#" aria-label="Suche">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </a>
+        </nav>
+        <a class="login" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Login
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <aside>
+          <h2 class="sidebar-title">ETF Handbuch</h2>
+          <p class="sidebar-label">Kapitelübersicht</p>
+
+          <details class="chapter" open>
+            <summary>
+              <div class="chapter-heading">
+                <span class="chapter-number">1</span>
+                <span class="chapter-title">Theorie</span>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6l6 6-6 6"></path>
+              </svg>
+            </summary>
+            <div class="chapter-links">
+              <a class="chapter-link active" href="#warum-etfs">Warum überhaupt ETFs?</a>
+              <a class="chapter-link" href="#diversifikation">Diversifikation</a>
+              <a class="chapter-link" href="#kosten">Kostenvergleich</a>
+              <a class="chapter-link" href="#transparenz">Transparenz</a>
+              <a class="chapter-link" href="#liquiditaet">Liquidität</a>
+              <a class="chapter-link" href="#insolvenz">Insolvenzschutz</a>
+              <a class="chapter-link" href="#sparplanfaehig">Sparplanfähigkeit</a>
+              <a class="chapter-link" href="#faq">FAQ</a>
+            </div>
+          </details>
+
+          <details class="chapter">
+            <summary>
+              <div class="chapter-heading">
+                <span class="chapter-number">2</span>
+                <span class="chapter-title">Risiken</span>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6l6 6-6 6"></path>
+              </svg>
+            </summary>
+            <div class="chapter-links">
+              <a class="chapter-link" href="#">ETF Risiken</a>
+              <a class="chapter-link" href="#">Tracking Difference</a>
+            </div>
+          </details>
+
+          <details class="chapter">
+            <summary>
+              <div class="chapter-heading">
+                <span class="chapter-number">3</span>
+                <span class="chapter-title">Strategie &amp; Portfolio</span>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6l6 6-6 6"></path>
+              </svg>
+            </summary>
+            <div class="chapter-links">
+              <a class="chapter-link" href="#">Weltportfolio</a>
+              <a class="chapter-link" href="#">70/30 Portfolio</a>
+              <a class="chapter-link" href="#">Rebalancing</a>
+            </div>
+          </details>
+
+          <details class="chapter">
+            <summary>
+              <div class="chapter-heading">
+                <span class="chapter-number">4</span>
+                <span class="chapter-title">ETF-Auswahl</span>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6l6 6-6 6"></path>
+              </svg>
+            </summary>
+            <div class="chapter-links">
+              <a class="chapter-link" href="#">ETF Kriterien</a>
+              <a class="chapter-link" href="#">ETF Suche</a>
+              <a class="chapter-link" href="#">Depot eröffnen</a>
+            </div>
+          </details>
+
+          <details class="chapter">
+            <summary>
+              <div class="chapter-heading">
+                <span class="chapter-number">5</span>
+                <span class="chapter-title">ETF-Handel</span>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6l6 6-6 6"></path>
+              </svg>
+            </summary>
+            <div class="chapter-links">
+              <a class="chapter-link" href="#">ETF kaufen</a>
+              <a class="chapter-link" href="#">ETF Sparplan</a>
+              <a class="chapter-link" href="#">ETF &amp; Steuern</a>
+            </div>
+          </details>
+        </aside>
+
+        <article>
+          <nav class="breadcrumbs">
+            <span>Home</span>
+            <span>&gt;</span>
+            <span>ETF Handbuch</span>
+            <span>&gt;</span>
+            <span>Vorteile</span>
+          </nav>
+
+          <div class="hero">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="720" height="220" fill="#dce6f7" />
+              <rect x="80" y="140" width="36" height="70" rx="6" fill="#a8c4f0"></rect>
+              <rect x="140" y="110" width="36" height="100" rx="6" fill="#8ab0ea"></rect>
+              <rect x="200" y="80" width="36" height="130" rx="6" fill="#6b9be3"></rect>
+              <rect x="260" y="120" width="36" height="90" rx="6" fill="#8ab0ea"></rect>
+              <rect x="320" y="60" width="36" height="150" rx="6" fill="#4a80d8"></rect>
+              <polyline
+                points="98,135 158,95 218,70 278,108 338,55"
+                fill="none"
+                stroke="#3b5bdb"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></polyline>
+              <rect x="400" y="55" width="130" height="60" rx="16" fill="#3b5bdb"></rect>
+              <text x="465" y="95" text-anchor="middle" fill="#fff" font-size="32" font-weight="700">ETF</text>
+              <g transform="translate(560 40) scale(1.2)">
+                <rect x="4" y="70" width="28" height="60" rx="6" fill="#6b9be3"></rect>
+                <path
+                  d="M36 120h44c7 0 12-5 12-12v-18c0-7-5-12-12-12h-16l7-22c1-5-1-9-6-12l-4-1-26 32v43z"
+                  fill="#4a80d8"
+                ></path>
+              </g>
+            </svg>
+          </div>
+
+          <h1>Die Vorteile von ETFs</h1>
+
+          <div class="audio-player-wrapper">
+            <div class="audio-player" aria-label="Artikel anhören">
+              <button class="audio-button" type="button" id="audio-toggle" aria-label="Audio abspielen" data-state="play">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 5h4v14H7zM13 5h4v14h-4z"></path>
+                </svg>
+              </button>
+              <span class="audio-duration" data-role="duration">6:24 Min.</span>
+              <span class="audio-remaining" data-role="remaining">-6:24</span>
+              <audio id="article-audio" class="audio-element" preload="none">
+                <source src="mp3/artikel.mp3" type="audio/mpeg" />
+                Dein Browser unterstützt das Abspielen von Audio nicht.
+              </audio>
+              <button class="audio-info" type="button" id="audio-info" aria-haspopup="true" aria-expanded="false">
+                Was kann die Funktion?
+              </button>
+            </div>
+            <div class="audio-popup" id="audio-popup" role="dialog" aria-hidden="true">
+              <strong>Text-to-Audio via ElevenLabs</strong>
+              <p style="margin: 8px 0 0">
+                Diese Funktion liest den Artikel mit einer KI-Stimme vor. Der Text wird automatisch als
+                Sprachspur generiert (Text-to-Audio, TTA) und von ElevenLabs bereitgestellt.
+              </p>
+            </div>
+          </div>
+
+          <div class="author">
+            <span class="author-avatar">MM</span>
+            <div class="author-details">
+              <span class="author-name">Max Mustermann</span>
+              <span class="author-date">Stand: 30. Januar 2023</span>
+            </div>
+          </div>
+
+          <p class="intro">
+            Langfristig betrachtet sind ETFs eine der sinnvollsten Anlageformen überhaupt. Sie eignen sich auch
+            für Privatanleger, da ETFs so günstig und transparent sind wie kaum ein anderes Finanzprodukt. Mit
+            ihnen kannst du ganz unkompliziert direkt in verschiedenste Märkte investieren – ohne Berater und
+            BWL-Studium.
+          </p>
+
+          <div class="key-points">
+            <div class="key-heading">
+              <span>👆</span>
+              <span>Was du wissen solltest</span>
+            </div>
+            <ul class="key-list">
+              <li>
+                <span class="key-bullet">•</span>
+                <span><strong>Diversifikation:</strong> Mit einem Welt-ETF kannst du mehr als 1.000 Unternehmen besparen.</span>
+              </li>
+              <li>
+                <span class="key-bullet">•</span>
+                <span><strong>Kosten:</strong> ETFs haben eine günstige Kostenstruktur.</span>
+              </li>
+              <li>
+                <span class="key-bullet">•</span>
+                <span>
+                  <strong>Transparenz:</strong> Die Zusammensetzung von ETFs ist für Anleger immer ersichtlich, du musst
+                  dich nicht auf einen Fondsmanager und seine Strategie verlassen.
+                </span>
+              </li>
+              <li>
+                <span class="key-bullet">•</span>
+                <span>
+                  <strong>Automatisierung:</strong> ETFs werden automatisch verwaltet, ohne dass ein Fondsmanager aktiv
+                  werden muss. Die Emotionen sind abgeschaltet, der Handel folgt klaren Regeln.
+                </span>
+              </li>
+              <li>
+                <span class="key-bullet">•</span>
+                <span><strong>Liquidität:</strong> Du kannst ETFs immer während der Börsenhandelszeiten handeln, bleibst also flexibel.</span>
+              </li>
+              <li>
+                <span class="key-bullet">•</span>
+                <span>
+                  <strong>Sicherheit:</strong> Vermögen in ETFs werden in Deutschland als Sondervermögen geführt und sind
+                  so im Fall einer Pleite der Fondsgesellschaft abgesichert.
+                </span>
+              </li>
+              <li>
+                <span class="key-bullet">•</span>
+                <span>
+                  <strong>Sparplanfähig:</strong> Über deinen Broker kannst du ganz einfach einen Sparplan abschließen.
+                  So investierst du automatisch jeden Monat und musst dich um nichts kümmern.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <section id="warum-etfs">
+            <h2>Warum überhaupt ETFs?</h2>
+            <p>
+              In den letzten Kapiteln haben wir uns bereits genauer angeschaut, was passives Investieren überhaupt ist
+              und wie Indizes und ETFs dieses Konzept umsetzen. Der entscheidende Vorteil für ETFs hingegen anderen
+              Anlageprodukten ist, dass sie sich mit einer sehr hohen Wahrscheinlichkeit langfristig positiv
+              entwickeln, wenn sie breit genug gestreut sind.
+            </p>
+            <p>
+              Der älteste bestehende Index ist der Dow Jones, welcher die 30 erfolgreichsten US-amerikanischen
+              Unternehmen abbildet. Seit 1896 hat der Index Höhen und Tiefen durchgemacht, sich aber dennoch stetig an
+              Wert gewonnen. Ähnlich sieht es bei anderen Indizes aus, die breite Märkte abbilden. Ebenso wie die
+              Indizes entwickeln sich auch die dazu passenden ETFs über die Jahre bergauf. In unserer
+              <a href="https://www.finanzfluss.de/informer/etf/suche/">ETF-Suche</a> kannst du dir die Performance von
+              verschiedenen Fonds anschauen.
+            </p>
+          </section>
+
+          <section id="diversifikation">
+            <h2>Diversifikation: 1 ETF, mehr als 1.000 Unternehmen</h2>
+            <p>
+              ETFs haben einen unschlagbaren Vorteil gegenüber anderen Anlageprodukten: Du kannst mit nur
+              <a href="https://www.finanzfluss.de/etf/index/msci-world/">einem ETF</a> in weit über 1.000 Unternehmen
+              in verschiedenen Ländern und Branchen investieren. So eliminierst du das unternehmensspezifische Risiko,
+              das du bei Einzelaktien hast.
+            </p>
+            <p>
+              Risiken, die spezifisch ein Unternehmen betreffen, sind etwa Managemententscheidungen oder auch der
+              Handel mit einem Produkt, das anschließend verboten wird. Im ETF werden einzelne Wertpapiere von den
+              anderen Wertpapieren ausbalanciert. Unvermeidbar ist das Marktrisiko, doch du kannst es durch einen
+              langen Anlagehorizont ausgleichen. Bislang entwickelte sich die Börse, trotz Volatilität, auf lange Sicht
+              immer nach oben.
+            </p>
+            <div class="info-box">
+              💭 Unvermeidbar ist das Marktrisiko, doch du kannst es durch einen langen Anlagehorizont ausgleichen.
+              Bislang entwickelte sich die Börse, trotz Volatilität, auf lange Sicht immer nach oben.
+            </div>
+          </section>
+
+          <section id="kosten">
+            <h2>Deutlich günstiger als vergleichbare Anlageprodukte</h2>
+            <p>
+              Im Vergleich zu allen anderen Anlageprodukten fallen bei ETFs niedrige
+              <a href="https://www.finanzfluss.de/etf-handbuch/kosten/">Gebühren</a> an. Die Total Expense Ratio,
+              kurz TER, liegt bei beliebten Indizes zwischen 0,05% bis 0,7% pro Jahr. Traditionelle, aktiv gemanagte
+              Fonds verlangen in der Regel jährlich 1,0-2,5% des investierten Vermögens. Das ist das Zehn- bis
+              Zwanzigfache an Gebühren.
+            </p>
+            <p style="font-weight: 600; margin-top: 20px">Kosten von ETFs im Vergleich zu anderen Anlageprodukten:</p>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px">
+              <li>
+                <a href="https://www.finanzfluss.de/geldanlage/anleihen/" style="color: #2f52da; text-decoration: underline">Anleihen</a>
+              </li>
+              <li>
+                <a href="https://www.finanzfluss.de/geldanlage/derivate/" style="color: #2f52da; text-decoration: underline">Zertifikate</a>
+              </li>
+              <li>
+                <a href="https://www.finanzfluss.de/geldanlage/futures/" style="color: #2f52da; text-decoration: underline">Futures</a>
+              </li>
+            </ul>
+          </section>
+
+          <section id="transparenz">
+            <h2>Klare Regeln – hohe Transparenz</h2>
+            <p>
+              Du weißt als Anlegerin oder Anleger ganz genau, was mit deinem Geld passiert, wie es abgesichert ist und
+              wofür die Erträge verwendet werden. Es fließt in die Aktien eines festgelegten Index, ist als
+              Sondervermögen geschützt und deine Erträge werden entweder ausgeschüttet oder reinvestiert.
+            </p>
+            <p>
+              Du kannst nachlesen, wer den Index herausgibt und welche Kriterien Unternehmen erfüllen müssen, um vom
+              Herausgeber aufgenommen zu werden.
+            </p>
+            <div class="info-box">
+              💡 Im <a href="https://www.finanzfluss.de/etf-handbuch/factsheet/">Factsheet</a> findest du alle
+              wichtigen Informationen zu Zusammensetzung, Kosten und Strategie.
+            </div>
+            <p>
+              ETFs investieren vollkommen automatisiert in die im Index abgebildeten Aktien. Es gibt kein
+              Management-Team, dass sich falsch entscheiden kann oder von Emotionen geleitet wird. Die Strategie bleibt
+              immer die gleiche: Möglichst genau den Index nachbilden.
+            </p>
+          </section>
+
+          <section id="liquiditaet">
+            <h2>Leicht in Geld umwandelbar</h2>
+            <p>
+              Lässt sich ein Investment schnell in Geld verwandeln, indem man das Wertpapier verkauft, gilt es als
+              liquide. Aktien sind im Vergleich zu anderen Assets wie Rohstoffen oder Immobilien sehr liquide.
+              Interessierte können sie jeden Tag während der Börsenöffnungszeiten handeln.
+            </p>
+            <p>
+              Ein ETF besteht aus Aktien, genau wie sie kannst du deine ETF-Anteile über die Börse handeln. Deine
+              ETF-Anteile sind also ebenfalls liquide. Bei Indexfonds ist das anders, sie werden nicht an der Börse,
+              sondern direkt über den Anbieter gehandelt. Du kannst sie nur einmal am Tag, meist vormittags, kaufen oder
+              verkaufen.
+            </p>
+          </section>
+
+          <section id="insolvenz">
+            <h2>Vor Insolvenz geschützt</h2>
+            <p>
+              Das in ETFs investierte Vermögen gilt in Deutschland als Sondervermögen. Nach § 92 des
+              Kapitalanlagegesetzbuchs (KAGB) ist sichergestellt, dass dein Vermögen getrennt vom Betriebsvermögen des
+              ETF-Anbieters verwahrt wird.
+            </p>
+            <p>
+              Geht die Kapitalgesellschaft, bei der dein Vermögen liegt, insolvent, ist das ETF-Vermögen kein Teil der
+              Insolvenzmasse. Also, selbst wenn dein ETF-Anbieter pleitegeht, landet das Geld wieder auf deinem Konto.
+            </p>
+          </section>
+
+          <section id="sparplanfaehig">
+            <h2>Sparplanfähig</h2>
+            <p>
+              Möchtest du regelmäßig in ETFs investieren, kannst du ganz einfach einen Sparplan starten. Über deinen
+              Broker legst du deinen Intervall, also wie regelmäßig du investieren möchtest, und die Höhe fest. Bei
+              einigen <a href="https://www.finanzfluss.de/vergleich/etf-sparplan/">Brokern</a> geht es schon ab 1€
+              monatlich los.
+            </p>
+          </section>
+
+          <section id="faq">
+            <h2>Häufig gestellte Fragen</h2>
+            <details class="faq">
+              <summary>
+                Ab welchem Vermögen kann ich ETFs kaufen?
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div>
+                Viele Broker ermöglichen Sparpläne schon ab 1€ monatlich. Für einen Einmalkauf benötigst du in der Regel
+                den aktuellen Kurs eines ETF-Anteils, der je nach ETF zwischen 5€ und mehreren hundert Euro liegen kann.
+              </div>
+            </details>
+            <details class="faq">
+              <summary>
+                Was sind die Nachteile von ETFs?
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div>
+                ETFs unterliegen dem Marktrisiko und können an Wert verlieren. Es gibt kein aktives Management, das in
+                Krisenzeiten eingreifen könnte. Zudem besteht bei synthetisch replizierenden ETFs ein
+                Kontrahentenrisiko.
+              </div>
+            </details>
+            <details class="faq">
+              <summary>
+                Sind ETFs sicher?
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div>
+                ETFs gelten als Sondervermögen und sind im Falle einer Insolvenz des Anbieters geschützt. Das
+                Marktrisiko bleibt jedoch bestehen – der Wert kann schwanken. Durch breite Diversifikation und einen
+                langen Anlagehorizont lässt sich das Risiko minimieren.
+              </div>
+            </details>
+          </section>
+
+          <div class="next-article">
+            <a href="https://www.finanzfluss.de/etf-handbuch/nachteile/">
+              Nächster Artikel: ETF Risiken
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-social">
+          <a href="#" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M23.5 6.2c-.2-.9-.9-1.6-1.8-1.8C19.5 4 12 4 12 4S4.5 4 2.3 4.4C1.4 4.6.7 5.3.5 6.2 0 8.4 0 12 0 12s0 3.6.5 5.8c.2.9.9 1.6 1.8 1.8 2.2.4 9.7.4 9.7.4s7.5 0 9.7-.4c.9-.2 1.6-.9 1.8-1.8.5-2.2.5-5.8.5-5.8s0-3.6-.5-5.8zM9.6 15.2V8.8L15.5 12l-5.9 3.2z"
+              />
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.6-.1 4.8-.1m0-2.2C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4-.7.7-1.1 1.4-1.4 2.2-.3.8-.4 1.7-.5 3C0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.2 2.2.5 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.4 3 .5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.2 3-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.4-1.7.5-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.2-2.2-.5-3-.3-.8-.7-1.5-1.4-2.2C21.4 1.3 20.7.9 19.9.6c-.8-.3-1.7-.4-3-.5C15.7 0 15.3 0 12 0z"
+              />
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.37 8.67 8.67 0 01-2.73 1.04 4.29 4.29 0 00-7.31 3.91 12.16 12.16 0 01-8.83-4.48 4.28 4.28 0 001.33 5.73 4.23 4.23 0 01-1.94-.54v.06a4.3 4.3 0 003.44 4.21 4.3 4.3 0 01-1.93.07 4.3 4.3 0 004 2.97A8.6 8.6 0 012 19.54 12.16 12.16 0 008.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18-.01-.35-.02-.53A8.36 8.36 0 0022.46 6z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M21 8.05a5.67 5.67 0 01-3.3-1.08v6.5a6.55 6.55 0 11-5.67-6.5v3.68a2.57 2.57 0 100 5.13c1.3 0 2.36-1 2.48-2.28l.02-12.75h3.17A5.66 5.66 0 0021 5.7z"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <h4>Ratgeber</h4>
+            <a href="#">ETF Handbuch</a>
+            <a href="#">Geldanlage</a>
+            <a href="#">Konto &amp; Karte</a>
+            <a href="#">Versicherung</a>
+          </div>
+          <div>
+            <h4>Tools</h4>
+            <a href="#">Copilot</a>
+            <a href="#">Fonds Suche</a>
+            <a href="#">Podcast</a>
+            <a href="#">Newsletter</a>
+            <a href="#">Rechner</a>
+          </div>
+          <div>
+            <h4>Vergleiche</h4>
+            <a href="#">Girokonto</a>
+            <a href="#">Tagesgeld</a>
+            <a href="#">Festgeld</a>
+            <a href="#">Depot</a>
+            <a href="#">ETF-Sparplan</a>
+            <a href="#">Kreditkarten</a>
+          </div>
+          <div>
+            <h4>Unternehmen</h4>
+            <a href="#">Über uns</a>
+            <a href="#">Jobs</a>
+            <a href="#">Presse</a>
+            <a href="#">Kontakt</a>
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-brand">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+              <rect width="32" height="32" rx="6" fill="#3b82f6"></rect>
+              <path d="M8 22V12l4 4 4-6 4 3 4-5v14H8z" fill="white" fill-opacity="0.9"></path>
+            </svg>
+            Finanzfluss
+          </div>
+          <span> 2026 Finanzfluss Mockup. Nur zu Demonstrationszwecken.</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("audio-toggle");
+      const audio = document.getElementById("article-audio");
+      const durationLabel = document.querySelector('[data-role="duration"]');
+      const remainingLabel = document.querySelector('[data-role="remaining"]');
+      const infoButton = document.getElementById("audio-info");
+      const popup = document.getElementById("audio-popup");
+
+      if (!toggle || !audio) return;
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
+        const totalSeconds = Math.round(seconds);
+        const minutes = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${minutes}:${secs.toString().padStart(2, "0")}`;
+      };
+
+      const updateRemaining = () => {
+        if (!remainingLabel || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const remaining = Math.max(audio.duration - audio.currentTime, 0);
+        remainingLabel.textContent = `-${formatTime(remaining)}`;
+      };
+
+      const updateState = (state) => {
+        toggle.dataset.state = state;
+        toggle.setAttribute("aria-label", state === "pause" ? "Audio pausieren" : "Audio abspielen");
+      };
+
+      toggle.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play()
+            .then(() => {
+              updateState("pause");
+              updateRemaining();
+            })
+            .catch(() => {
+              updateState("play");
+            });
+        } else {
+          audio.pause();
+          updateState("play");
+        }
+      });
+
+      audio.addEventListener("timeupdate", updateRemaining);
+
+      audio.addEventListener("loadedmetadata", () => {
+        if (durationLabel && Number.isFinite(audio.duration) && audio.duration > 0) {
+          durationLabel.textContent = `${formatTime(audio.duration)} Min.`;
+        }
+        updateRemaining();
+      });
+
+      audio.addEventListener("ended", () => {
+        audio.currentTime = 0;
+        updateState("play");
+        updateRemaining();
+      });
+
+      // Fallback if metadata is cached
+      if (audio.readyState >= 1) {
+        const duration = audio.duration;
+        if (durationLabel && Number.isFinite(duration) && duration > 0) {
+          durationLabel.textContent = `${formatTime(duration)} Min.`;
+        }
+        updateRemaining();
+      }
+
+      if (infoButton && popup) {
+        const hidePopup = () => {
+          infoButton.setAttribute("aria-expanded", "false");
+          popup.setAttribute("aria-hidden", "true");
+        };
+
+        infoButton.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const isOpen = infoButton.getAttribute("aria-expanded") === "true";
+          if (isOpen) {
+            hidePopup();
+          } else {
+            infoButton.setAttribute("aria-expanded", "true");
+            popup.setAttribute("aria-hidden", "false");
+          }
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!popup.contains(event.target) && event.target !== infoButton) {
+            hidePopup();
+          }
+        });
+
+        infoButton.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            hidePopup();
+            infoButton.blur();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
